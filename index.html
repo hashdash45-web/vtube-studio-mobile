@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10121c"><link rel="manifest" href="manifest.webmanifest">
+<title>VTube Studio Mobile</title>
+<style>
+:root{color-scheme:dark;--bg:#10121c;--panel:#1a1e2c;--line:#30384d;--accent:#9d7bff;--text:#f4f5fb;--muted:#a7afc4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#272341 0,#10121c 45%);font:15px system-ui;color:var(--text)}
+header{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+h1{font-size:18px;margin:0}small,.muted{color:var(--muted)}main{max-width:1100px;margin:auto;padding:14px;display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr)}
+.panel{background:#1a1e2cdd;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 12px 40px #0004}
+.stage{position:relative;background:linear-gradient(145deg,#292445,#111827);border-radius:14px;overflow:hidden;min-height:460px;display:grid;place-items:center}
+#avatarCanvas{width:100%;height:100%;position:absolute;inset:0}#camera{position:absolute;width:110px;height:145px;right:10px;bottom:10px;object-fit:cover;transform:scaleX(-1);border:1px solid #ffffff66;border-radius:12px;opacity:.7}
+.overlay{position:absolute;top:12px;left:12px;padding:7px 10px;background:#090b13a8;border:1px solid #ffffff22;border-radius:99px;font-size:12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,.filebtn{border:1px solid var(--line);background:#252b3c;color:white;border-radius:11px;padding:11px 13px;font-weight:650;cursor:pointer}
+button.primary{background:linear-gradient(120deg,#8063e8,#aa6de8);border:0}button.danger{background:#682b42;border-color:#9b4564}button:disabled{opacity:.45}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input[type=file],select{width:100%;padding:10px;border-radius:10px;background:#111522;color:white;border:1px solid var(--line)}
+.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.status{font-size:12px;color:#bfc8db;margin-top:10px;line-height:1.5}
+h2{font-size:14px;margin:0 0 10px}.meter{height:6px;border-radius:8px;background:#30384d;overflow:hidden}.meter span{display:block;height:100%;width:0;background:#a58aff}
+footer{padding:0 16px 20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}.stage{min-height:58vh}header{padding-top:calc(14px + env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<header><div><h1>✦ VTube Studio Mobile</h1><small>Private, on-device VTuber creator · experimental build</small></div><small id="liveState">OFFLINE</small></header>
+<main>
+<section class="panel">
+ <div class="stage" id="stage"><canvas id="avatarCanvas"></canvas><video id="camera" playsinline muted></video><div class="overlay" id="trackingState">Camera not started</div></div>
+ <div class="controls">
+  <button class="primary" id="startBtn">Start camera + tracking</button>
+  <button id="stopBtn" disabled>Stop</button>
+  <button class="danger" id="recordBtn" disabled>● Record</button>
+  <button id="saveBtn" disabled>Save video</button>
+ </div>
+ <div class="status" id="status">Load a VRM avatar, allow camera access, then stand back so your body is visible. Use a well-lit room.</div>
+</section>
+<aside class="panel">
+ <h2>YOUR CHARACTER</h2>
+ <label>Import your VRM avatar (.vrm)</label><input id="vrmFile" type="file" accept=".vrm,.glb">
+ <div class="status">Create an anime character in VRoid, export a VRM file, then import it here. No avatar is bundled.</div>
+ <label>Background</label><input id="bgFile" type="file" accept="image/*,video/*">
+ <label>Background music</label><input id="musicFile" type="file" accept="audio/*">
+ <div class="row"><button id="musicToggle">Play music</button><button id="micToggle">Mic: OFF</button></div>
+ <label>Tracking quality</label><select id="quality"><option value="lite">Lite (recommended for mobile)</option><option value="normal">Normal (more detail, heavier)</option></select>
+ <label>Avatar scale</label><input id="scale" type="range" min=".65" max="1.5" step=".05" value="1" style="width:100%">
+ <div class="status">Single-camera setup: place your phone 2–3 metres away, use landscape framing for full-body dance, keep both hands visible and avoid backlighting.</div>
+ <label>Camera preview</label><select id="preview"><option value="show">Show small preview</option><option value="hide">Hide preview</option></select>
+ <div class="status" id="trackInfo">Body: waiting · Hands: waiting</div>
+ <div class="meter" aria-label="Tracking visibility"><span id="trackingMeter"></span></div>
+ <div style="margin-top:14px"><h2>RECORDING</h2><div class="status">Records the rendered avatar with music and optional microphone audio. Choose Save video after stopping.</div></div>
+</aside>
+</main>
+<footer>Prototype: tracking accuracy depends on camera angle, lighting, device speed and avatar rig. Best results need the full body visible.</footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.js"}}
+</script>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "VTube Studio Mobile",
+  "short_name": "VTube Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10121c",
+  "theme_color": "#10121c",
+  "orientation": "portrait"
+}
