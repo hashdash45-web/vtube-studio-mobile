@@ -1,9 +1,5 @@
 {
   "appId": "com.vtubestudio.mobile",
   "appName": "VTube Studio Mobile",
-  "webDir": ".",
-  "bundledWebRuntime": false,
-  "server": {
-    "androidScheme": "https"
-  }
+  "webDir": "www"
 }
