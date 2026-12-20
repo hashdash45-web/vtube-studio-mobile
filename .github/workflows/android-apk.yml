@@ -23,6 +23,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare web directory
+        run: |
+          mkdir -p www
+          cp index.html app.js manifest.webmanifest sw.js www/
+
       - name: Generate Android project
         run: npx cap add android
 
