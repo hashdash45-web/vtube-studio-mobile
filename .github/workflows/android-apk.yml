@@ -37,6 +37,12 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Add Android camera permission
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i '/<manifest/a\    <uses-permission android:name="android.permission.CAMERA" />' "$MANIFEST"
+          grep -q 'android.permission.CAMERA' "$MANIFEST"
+
       - name: Sync web app
         run: npx cap sync android
 
